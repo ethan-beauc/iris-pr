@@ -71,8 +71,6 @@ pub fn add_listeners() -> Result<()> {
         .with_contextmenu_handler(handle_contextmenu)
         .with_zoom_handler(handle_zoom)
         .register();
-    spawn_future(zoom_to_default());
-    spawn_future(add_extent_buttons());
     fetch_station_data();
     Ok(())
 }
@@ -85,7 +83,7 @@ async fn get_default_extent() -> Result<String> {
 }
 
 /// Zoom to default map extent
-async fn zoom_to_default() -> Result<()> {
+pub async fn zoom_to_default() -> Result<()> {
     recall_extent(get_default_extent().await?).await
 }
 
@@ -232,7 +230,7 @@ fn add_change_listener(el: &Element) -> Result<()> {
 }
 
 /// Add buttons for each map extent
-async fn add_extent_buttons() -> Result<()> {
+pub async fn add_extent_buttons() -> Result<()> {
     let doc = Doc::get();
     let default_extent = get_default_extent().await?;
     let default_button = doc.elem::<HtmlButtonElement>("default-extent")?;

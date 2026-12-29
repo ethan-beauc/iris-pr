@@ -58,7 +58,12 @@ pub fn add_listeners() -> Result<()> {
 pub async fn login(user: String) -> Result<()> {
     app::set_user(Some(user.clone()));
     let access: Vec<_> = Asset::Access.uri().get_val().await?;
-    initialize(Some(&user), &access)
+    initialize(Some(&user), &access)?;
+
+    // Once logged in, get extents and zoom to default
+    let _ = crate::map::add_extent_buttons().await;
+    let _ = crate::map::zoom_to_default().await;
+    Ok(())
 }
 
 /// Logout user and initialize elements
